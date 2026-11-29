@@ -1,5 +1,12 @@
 package io.github.kotlinmania.syslocale
 
+import io.github.kotlinmania.syslocale.unix.sysLocaleHostKind
+import io.github.kotlinmania.syslocale.android.get as androidGet
+import io.github.kotlinmania.syslocale.apple.get as appleGet
+import io.github.kotlinmania.syslocale.unix.get as unixGet
+import io.github.kotlinmania.syslocale.wasm.get as wasmGet
+import io.github.kotlinmania.syslocale.windows.get as windowsGet
+
 /**
  * A library to safely and easily obtain the current locale on the system or for an application.
  *
@@ -8,32 +15,30 @@ package io.github.kotlinmania.syslocale
  * - iOS (and derivatives such as watchOS, tvOS, and visionOS)
  * - macOS
  * - Linux, BSD, and other UNIX variations
- * - WebAssembly on the web (via the JS-aware target)
+ * - WebAssembly and JavaScript on the web
  * - Windows
  */
-
-internal expect fun providerGet(): Iterator<String>
 
 /**
  * Returns the most preferred locale for the system or application.
  *
- * This is equivalent to `getLocales().next()` (the first entry).
+ * This is equivalent to taking the first entry of [getLocales].
  *
  * # Returns
  *
  * Returns a non-null `String` with a BCP 47 language tag inside.
- * If the locale couldn't be obtained, `null` is returned instead.
+ * If the locale could not be obtained, `null` is returned instead.
  *
  * # Example
  *
- * ```
+ * ```kotlin
  * val currentLocale = getLocale() ?: "en-US"
  * println("The locale is $currentLocale")
  * ```
  */
 public fun getLocale(): String? {
-    val iter = getLocales()
-    return if (iter.hasNext()) iter.next() else null
+    val locales = getLocales()
+    return if (locales.hasNext()) locales.next() else null
 }
 
 /**
@@ -41,14 +46,23 @@ public fun getLocale(): String? {
  *
  * # Returns
  *
- * Returns an `Iterator` with any number of BCP 47 language tags inside.
+ * Returns an [Iterator] with any number of BCP 47 language tags inside.
  * If no locale preferences could be obtained, the iterator will be empty.
  *
  * # Example
  *
- * ```
+ * ```kotlin
  * val locales = getLocales()
- * println("The most preferred locale is ${locales.asSequence().firstOrNull() ?: "en-US"}")
+ * val preferred = if (locales.hasNext()) locales.next() else "en-US"
+ * println("The most preferred locale is $preferred")
  * ```
  */
-public fun getLocales(): Iterator<String> = providerGet()
+public fun getLocales(): Iterator<String> =
+    when (sysLocaleHostKind()) {
+        1 -> appleGet()
+        2 -> androidGet()
+        3 -> unixGet()
+        4 -> windowsGet()
+        5 -> wasmGet()
+        else -> emptyList<String>().iterator()
+    }

@@ -1,0 +1,10 @@
+package io.github.kotlinmania.syslocale.internal
+
+// Hide Node.js `require` from webpack's static browser scanner (AGENTS.md §10).
+internal val sysLocaleNapiAddon: dynamic =
+    js(
+        "(function() { if (typeof globalThis !== 'undefined' && typeof globalThis.__km_napi_syslocale !== 'undefined') return globalThis.__km_napi_syslocale; if (typeof process === 'undefined' || !process.versions || !process.versions.node) return null; var mod = process.getBuiltinModule ? process.getBuiltinModule('module') : (process.mainModule && process.mainModule.constructor); var req = (mod && mod.createRequire) ? mod.createRequire((process.cwd ? process.cwd() : '.') + '/package.json') : (process.mainModule ? process.mainModule.require : null); if (!req) return null; try { var pkg = req('@kotlinmania/syslocale-native-bindings'); if (typeof globalThis !== 'undefined') globalThis.__km_napi_syslocale = pkg; return pkg; } catch (_) {} var fs = req('fs'); var path = req('path'); var dir = process.cwd ? process.cwd() : '.'; var rels = ['syslocale_native.node', 'build/node-ffi/syslocale_native.node', 'build/node-ffi/release/syslocale_native.node', 'build/node-ffi/debug/syslocale_native.node', 'src/js/node-syslocale/build/Release/syslocale_native.node', 'src/js/node-syslocale/build/Debug/syslocale_native.node', 'src/js/node-syslocale/dist/build/Release/syslocale_native.node', 'src/js/node-syslocale/dist/build/Debug/syslocale_native.node']; for (var d = 0; d < 8; d++) { for (var i = 0; i < rels.length; i++) { var c = path.resolve(dir, rels[i]); if (fs.existsSync(c)) { var loaded = req(c); if (typeof globalThis !== 'undefined') globalThis.__km_napi_syslocale = loaded; return loaded; } } var parent = path.dirname(dir); if (parent === dir) break; dir = parent; } if (typeof globalThis !== 'undefined') globalThis.__km_napi_syslocale = null; return null; })()",
+    )
+
+internal fun isKmCoreNapiActive(): Boolean =
+    js("Boolean(typeof globalThis !== 'undefined' && globalThis.kmCoreNapiV2 != null)") as Boolean
