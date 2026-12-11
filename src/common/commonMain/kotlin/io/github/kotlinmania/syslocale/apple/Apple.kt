@@ -73,13 +73,13 @@ internal class CFRange(
 
 internal typealias CFTypeRef = ConstPtr
 
-internal class Cfarray(
+internal class OpaqueCFArray(
     internal var value: CVoid,
 )
 
 internal typealias CFArrayRef = ConstPtr
 
-internal class Cfstring(
+internal class OpaqueCFString(
     internal var value: CVoid,
 )
 
