@@ -1,0 +1,10 @@
+package = io.github.kotlinmania.syslocale.cinterop
+headers = sys_locale_wrapper.h
+headerFilter = sys_locale_wrapper.h
+compilerOpts = -Isrc/native/interop/cinterop
+staticLibraries = sys_locale_wrapper.a
+linkerOpts.osx = -framework CoreFoundation
+linkerOpts.ios = -framework CoreFoundation
+linkerOpts.tvos = -framework CoreFoundation
+linkerOpts.watchos = -framework CoreFoundation
+linkerOpts.mingw = -lkernel32 -lws2_32
