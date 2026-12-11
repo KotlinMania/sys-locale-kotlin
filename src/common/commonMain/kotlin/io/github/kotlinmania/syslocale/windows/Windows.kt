@@ -16,9 +16,8 @@ import io.github.kotlinmania.syslocale.windowssys.getUserPreferredUILanguages
 
 internal fun get(): Iterator<String> {
     val numLanguagesLocal = AddressableLocal(0u, PrimitiveLayouts.U32)
-    var numLanguages by numLanguagesLocal
     val bufferLengthLocal = AddressableLocal(0u, PrimitiveLayouts.U32)
-    var bufferLength by bufferLengthLocal
+    val bufferLength by bufferLengthLocal
 
     // Calling this with null buffer retrieves the required UTF-16 code-unit buffer length.
     val initialSuccess =

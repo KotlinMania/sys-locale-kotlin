@@ -9,8 +9,8 @@ internal object SysLocaleJniBridge {
 
     private fun loadNativeLibrary() {
         val mapped = System.mapLibraryName("syslocale_jni")
-        val pathSep = System.getProperty("path.separator", ":")
-        val libPathProp = System.getProperty("java.library.path", "")
+        val pathSep = System.getProperty("path.separator") ?: ":"
+        val libPathProp = System.getProperty("java.library.path") ?: ""
         for (dirEntry in libPathProp.split(pathSep)) {
             if (dirEntry.isEmpty()) {
                 continue

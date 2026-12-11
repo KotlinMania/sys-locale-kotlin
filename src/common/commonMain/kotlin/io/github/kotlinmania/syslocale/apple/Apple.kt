@@ -139,7 +139,7 @@ internal fun get(): Iterator<String> {
             val range = CFRange(location = 0L, length = strLen)
 
             val capacityLocal = AddressableLocal(0L, PrimitiveLayouts.I64)
-            var capacity by capacityLocal
+            val capacity by capacityLocal
             // Passing NULL and 0 is correct for the buffer to query the encoded UTF-8 byte length.
             cFStringGetBytes(
                 locale,
@@ -164,7 +164,7 @@ internal fun get(): Iterator<String> {
             }
             try {
                 val outLenLocal = AddressableLocal(0L, PrimitiveLayouts.I64)
-                var outLen by outLenLocal
+                val outLen by outLenLocal
                 cFStringGetBytes(
                     locale,
                     range,
